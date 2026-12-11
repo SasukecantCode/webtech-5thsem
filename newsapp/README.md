@@ -1,55 +1,113 @@
-# Chanaya Times
+# Chanaya Times — plain PHP version
 
-A beginner-friendly Bootstrap and PHP news site. Each screen is a separate PHP page. PHP reads and writes the MariaDB records directly, so there is no JavaScript API layer.
+A small technology-news website built with plain PHP, Bootstrap 5 and MariaDB. Every screen is its own `.php` file; PHP talks to the database directly with PDO prepared statements, so there is no JavaScript or API layer.
 
-See [WORKFLOW.md](WORKFLOW.md) for a block-by-block guide to the files and what to edit for each kind of change.
+The CodeIgniter 4 rewrite of the same site lives in [`../final-project`](../final-project) and uses the same database.
 
-## Start the site
+For a block-by-block walkthrough of every file, see [WORKFLOW.md](WORKFLOW.md). Wireframes are in [`mockups/`](mockups/README.md).
 
-Start Apache and MariaDB, then from the repo root run:
+## Features
+
+- **Home**: latest articles, newest first, shown as Bootstrap cards
+- **Categories**: filter articles by category (AI, Space, Cybersecurity, Gadgets, plus any category already in the database)
+- **Search**: keyword search across title, summary and full text
+- **Article page**: full article with category, author and summary
+- **Sign up / Login**: reader accounts with hashed passwords (`password_hash` / `password_verify`) and session regeneration on login
+- **Manage articles**: list, add, edit and delete articles (`admin.php`, `article_form.php`, `delete.php`)
+- **Security basics**: prepared SQL everywhere, HTML output escaped with `e()`, CSRF token on every POST form, delete only accepts POST
+
+## Requirements
+
+- PHP 8 with the PDO MySQL extension
+- Apache serving `/srv/http`
+- MariaDB (or MySQL)
+- phpMyAdmin (optional, for looking at the records)
+
+## Setup
+
+Start Apache and MariaDB, then from the **repo root**:
 
 ```sh
-make setup
-make install
+make setup     # interactive: creates the database, tables, sample articles and a limited DB user
+make install   # copies newsapp/ into Apache's docroot
 ```
 
-`make setup` asks for a MariaDB setup account, creates the `chanaya_times` database and tables, inserts example articles if the table is empty, and creates a limited database account for the site. `make install` copies the project to `/srv/http/webtech_bs/News_project`, the folder Apache serves.
+Then open:
 
-Open **http://localhost/webtech_bs/News_project/**. Use **http://localhost/phpmyadmin/** to inspect the `chanaya_times` database and its `articles` and `users` tables.
+- Site: http://localhost/webtech_bs/News_project/
+- Database: http://localhost/phpmyadmin/ (database `chanaya_times`, tables `articles` and `users`)
 
-Login and Sign up are optional reader-account pages. Article management currently has no login or admin check, as requested for this local version. Add server-side access checks before publishing the site publicly.
+What `make setup` does (`setup.php`, terminal only):
 
-If setup was already run, rerun `make setup` to check the database connection and Delete permission. Existing records are not replaced. If setup prints a `GRANT DELETE` command, run it in phpMyAdmin as a MariaDB administrator so the Delete button can work.
+1. Asks for a MariaDB admin account (default `root`; the password prompt is hidden).
+2. Creates the `chanaya_times` database and runs `database/schema.sql`.
+3. Inserts the four articles from `database/seed.json`, but only if `articles` is empty.
+4. Creates a random `chanaya_xxxxxxxx` user with only `SELECT, INSERT, UPDATE, DELETE` on `chanaya_times`.
+5. Writes those credentials to `server/config.local.php` (Git ignores this file).
 
-## Which file should I edit?
+Running `make setup` again doesn't overwrite anything. It checks the connection and whether the site's account can delete. If it can't, it prints the `GRANT DELETE` command to run in phpMyAdmin.
 
-Start with the file in the first column. Update the paired file when the change affects both.
+To install somewhere else: `make install DEST=/srv/http/some/other/path`.
 
-| Change | Start here, then update… |
+After editing code, run `make install` again, because Apache serves the copy and not this folder. Run `make check` to lint every PHP file. Opening the files through `file://` or VS Code Live Server won't work, because PHP has to run on the server.
+
+## Folder structure
+
+```text
+newsapp/
+├── index.php            Home: latest articles
+├── categories.php       Category filter (GET ?category=)
+├── search.php           Keyword search (GET ?q=)
+├── article.php          Single article (GET ?id=)
+├── login.php            Reader login
+├── signup.php           Reader registration
+├── admin.php            Article list with Edit / Delete
+├── article_form.php     Add (no id) or edit (?id=) an article
+├── delete.php           POST-only delete handler
+├── setup.php            CLI installer (run via `make setup`)
+├── styles.css           Small custom styles on top of Bootstrap
+├── includes/
+│   ├── db.php           Connection, session, categories, e(), csrf_field(), check_csrf()
+│   ├── header.php       <head>, Bootstrap link, site title, navigation
+│   ├── footer.php       Shared footer
+│   └── article_cards.php  Card grid used by Home, Categories and Search
+├── server/
+│   ├── database.php     database($config) → PDO (utf8mb4, exceptions, real prepared statements)
+│   ├── config.example.php  Shape of the config file (no real password)
+│   └── config.local.php    Generated by setup (not committed)
+├── database/
+│   ├── schema.sql       articles + users tables
+│   └── seed.json        Starter articles
+├── mockups/             Grayscale wireframes (HTML + PNG) for every page
+└── WORKFLOW.md          File-by-file guide and "which file do I edit" notes
+```
+
+## Database
+
+| Table | Columns |
 | --- | --- |
-| Home page heading or latest article list | `index.php`; update `includes/article_cards.php` if card content/layout changes. |
-| Category page filter or its article query | `categories.php`; update `includes/db.php` if the available category names change. |
-| Search fields or which article text is searched | `search.php`; update `database/schema.sql` if the saved fields change. |
-| Article detail page fields or display | `article.php`; update `database/schema.sql` if fields change. |
-| Login form or reader password check | `login.php`; update `database/schema.sql` if user-account fields change. |
-| Sign-up fields or account validation | `signup.php`; update `database/schema.sql` if user-account fields change. |
-| Article list, Edit/Delete actions | `admin.php`; update `delete.php` if the deletion behavior changes. |
-| Add/edit article fields and saving | `article_form.php`; update `admin.php` if the article list also needs the changed field. |
-| Shared links, site title, Bootstrap, header | `includes/header.php`; page-specific active link is set in that page's PHP file. |
-| Shared footer | `includes/footer.php`. |
-| Safe output, database connection, categories, form token helper | `includes/db.php`; update pages using the changed helper. |
-| Article card design on Home, Categories, and Search | `includes/article_cards.php`; update `styles.css` for custom styling. |
-| Fonts, blank picture icon, or custom widths | `styles.css`; Bootstrap classes are written in the relevant PHP page/include. |
-| Database tables and columns | `database/schema.sql`; update the SQL queries in the PHP pages that use those fields. Existing databases need a matching SQL change in phpMyAdmin. |
-| Starter articles | `database/seed.json`; setup only inserts them when the articles table is empty. |
-| First-time database setup and permissions | `setup.php`; update `database/schema.sql` if setup needs a different table structure. |
-| PDO connection options | `server/database.php`; machine-specific credentials are in generated `server/config.local.php`. |
-| Bootstrap version | `includes/header.php`, in the Bootstrap stylesheet link. |
-| A wireframe | Matching `mockups/*-wireframe.html`, then export its PNG and update `mockups/README.md` if needed. |
-| Beginner file guide | `WORKFLOW.md`; update this README too if setup or the edit map changes. |
+| `articles` | `id`, `title` (150), `category` (80), `author` (80), `excerpt` (300), `content` (MEDIUMTEXT), `created_at`, `updated_at` |
+| `users` | `id`, `username` (unique, 80), `password_hash` |
 
-After changing site code, run `make install` to update Apache's copy. Run `make check` to check PHP syntax. PHP needs Apache; opening a PHP file through `file://` or VS Code Live Server will not run it. The reader pages use prepared SQL queries and POST forms use a CSRF token.
+If you change `schema.sql`, existing databases won't pick it up, because setup only runs `CREATE TABLE IF NOT EXISTS`. Run the matching `ALTER TABLE` in phpMyAdmin.
 
-## How data moves
+## How a request flows
 
-For example, Home runs `index.php`, which asks MariaDB for articles, then includes `includes/article_cards.php` to display them. The Articles list links to `article_form.php`; saving submits a normal PHP form, which inserts or updates the row. `delete.php` handles the separate Delete form. phpMyAdmin shows the same database records.
+```text
+categories.php?category=Space
+  → includes/db.php        connect, start session, load category list
+  → prepared SELECT        matching rows from articles
+  → includes/header.php    page head + navigation
+  → includes/article_cards.php  one card per row
+  → includes/footer.php
+```
+
+Saving an article: `admin.php` → `article_form.php` → CSRF check → prepared `INSERT`/`UPDATE` → redirect back to `admin.php`.
+
+## Known limitations
+
+- **Article management has no access control.** Anyone who can reach the site can add, edit or delete articles. Logging in doesn't change this. Add a session/role check to `admin.php`, `article_form.php` and `delete.php` before putting this anywhere public.
+- There is no logout page and the navigation doesn't change after login.
+- `signup.php` redirects to `login.php?created=1`, but `login.php` doesn't show a "account created" message.
+- `make install` copies the whole folder, including `setup.php`, `database/` and `mockups/`, into the docroot. `setup.php` refuses to run from a browser, but the SQL and JSON files can be downloaded.
+- Article images are placeholders; there are no uploads.
