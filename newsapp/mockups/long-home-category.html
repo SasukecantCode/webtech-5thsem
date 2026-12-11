@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chanaya Times — Long Six-Page Mockup</title>
+<style>
+    /* Separate static wireframe: this file does not change the working website. */
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #292929; font: 16px/1.45 Arial, sans-serif; }
+    .wrap { width: min(1296px, calc(100% - 48px)); margin: auto; }
+    header { height: 132px; border-bottom: 1px solid #c8c8c8; background: #f7f7f7; }
+    header .wrap { padding-top: 14px; }
+    .brand { margin: 0; font-size: 28px; font-weight: 400; line-height: 1.25; }
+    .tagline { color: #727272; margin: 3px 0 18px; }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav span { color: #404040; text-decoration: underline; }
+    nav .active { font-weight: bold; }
+    main { padding-top: 22px; padding-bottom: 24px; }
+    .category-filter { max-width: 650px; margin: 0 0 16px; }
+    .category-filter label { display: block; margin: 0 0 6px; }
+    .category-filter select { display: block; width: 100%; height: 38px; padding: 6px 12px; border: 1px solid #c9c9c9; border-radius: 5px; background: #fff; color: #292929; font: inherit; }
+    h2 { margin: 0 0 16px; font-size: 24px; font-weight: 400; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card { border: 1px solid #c9c9c9; border-radius: 5px; overflow: hidden; min-height: 340px; background: white; }
+    .photo { height: 150px; background: #ededed; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #e3e3e3; }
+    .photo svg { width: 36px; height: 36px; stroke: #929292; fill: none; stroke-width: 1.6; }
+    .card-body { padding: 16px; }
+    h3 { font-size: 20px; font-weight: 400; margin: 0 0 5px; }
+    .category { font-size: 14px; color: #777; margin: 0 0 10px; }
+    .summary { color: #777; margin: 0 0 15px; min-height: 48px; }
+    .button { display: inline-block; border: 1px solid #999; border-radius: 4px; padding: 5px 9px; color: #444; font-size: 14px; }
+    footer { border-top: 1px solid #d8d8d8; padding: 16px 0; color: #777; font-size: 14px; }
+    @media (max-width: 800px) { .grid { grid-template-columns: repeat(2, 1fr); } header { height: auto; min-height: 132px; padding-bottom: 16px; } }
+    @media (max-width: 550px) { .grid { grid-template-columns: 1fr; } .wrap { width: calc(100% - 32px); } }
+    /* Forms and table keep the same simple proportions as the working site. */
+    .form-width { max-width: 650px; }
+    .form-label { display: block; margin: 0 0 7px; }
+    .input { width: 100%; height: 38px; padding: 7px 12px; border: 1px solid #cbd0d4; border-radius: 5px; background: #fff; color: #444; font: inherit; }
+    .input-row { display: flex; }
+    .input-row .input { border-radius: 5px 0 0 5px; }
+    .input-row .action { border-radius: 0 5px 5px 0; border-left: 0; }
+    .action { display: inline-block; padding: 7px 12px; border: 1px solid #999; border-radius: 5px; background: #e7e7e7; color: #333; font: inherit; white-space: nowrap; }
+    .help { color: #666; font-size: 14px; margin: 5px 0 18px; }
+    .field { margin: 0 0 18px; }
+    .intro { margin: 0 0 18px; }
+    .result-text { margin: 16px 0 0; }
+    .secondary-link { display: inline-block; margin-left: 12px; text-decoration: underline; }
+    .admin-description { color: #666; font-size: 14px; margin: 0 0 16px; }
+    .admin-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    .admin-actions { display: flex; gap: 8px; }
+    .admin-table th, .admin-table td { border: 1px solid #cbd0d4; text-align: left; padding: 10px 8px; }
+    .admin-table th { font-weight: bold; }
+    .admin-table th:nth-child(1) { width: 60%; }
+    .admin-table th:nth-child(2) { width: 25%; }
+    @media (max-width: 550px) { .admin-table th, .admin-table td { padding: 8px 5px; font-size: 13px; } }
+    /* Six complete page layouts are stacked for one long Moqups board. */
+    body { background: #ebebeb; }
+    .board-label { width: min(1296px, calc(100% - 48px)); margin: 0 auto; padding: 25px 0 12px; color: #555; font-size: 18px; font-weight: bold; letter-spacing: .08em; }
+    .screen { background: #fff; box-shadow: 0 1px 4px #d2d2d2; }
+    .screen main { min-height: 820px; }
+    .screen footer { min-height: 80px; }
+    @media (max-width: 550px) { .board-label { width: calc(100% - 32px); } .screen main { min-height: 0; } }
+  </style>
+</head>
+<body>
+<!-- Static design board for review or import into Moqups. -->
+<div class="board-label">01  /  HOME PAGE</div>
+<section class="screen" aria-label="01  /  HOME PAGE">
+<header>
+    <div class="wrap">
+      <h1 class="brand">Chanaya Times</h1>
+      <p class="tagline">Technology news, made simple.</p>
+      <nav aria-label="Main navigation"><span class="active">Home</span><span>Categories</span><span>Search</span><span>Login</span><span>Sign up</span></nav>
+    </div>
+  </header>
+<main class="wrap">
+    <p class="notice">Your reader account is ready.</p>
+    <h2>Latest News</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="photo" aria-label="Image placeholder"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="1"/><circle cx="8" cy="8" r="1.5"/><path d="m2 18 6-6 4 4 4-6 6 8"/></svg></div>
+        <div class="card-body"><h3>Choosing a new gadget</h3><p class="category">Gadgets</p><p class="summary">Think about what you need before buying a new device.</p><span class="button">Read more</span></div>
+      </article>
+      <article class="card">
+        <div class="photo" aria-label="Image placeholder"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="1"/><circle cx="8" cy="8" r="1.5"/><path d="m2 18 6-6 4 4 4-6 6 8"/></svg></div>
+        <div class="card-body"><h3>Staying safe online</h3><p class="category">Cybersecurity</p><p class="summary">A few everyday habits can help protect your accounts.</p><span class="button">Read more</span></div>
+      </article>
+      <article class="card">
+        <div class="photo" aria-label="Image placeholder"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="1"/><circle cx="8" cy="8" r="1.5"/><path d="m2 18 6-6 4 4 4-6 6 8"/></svg></div>
+        <div class="card-body"><h3>How satellites help us</h3><p class="category">Space</p><p class="summary">Satellites give us a different view of our planet.</p><span class="button">Read more</span></div>
+      </article>
+      <article class="card">
+        <div class="photo" aria-label="Image placeholder"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="1"/><circle cx="8" cy="8" r="1.5"/><path d="m2 18 6-6 4 4 4-6 6 8"/></svg></div>
+        <div class="card-body"><h3>Learning about artificial intelligence</h3><p class="category">AI</p><p class="summary">A simple look at how AI tools can help with everyday tasks.</p><span class="button">Read more</span></div>
+      </article>
+    </div>
+  </main>
+<footer><div class="wrap">Chanaya Times</div></footer>
+</section>
+<div class="board-label">02  /  CATEGORY PAGE</div>
+<section class="screen" aria-label="02  /  CATEGORY PAGE">
+<header>
+    <div class="wrap">
+      <h1 class="brand">Chanaya Times</h1>
+      <p class="tagline">Technology news, made simple.</p>
+      <nav aria-label="Main navigation"><span>Home</span><span class="active">Categories</span><span>Search</span><span>Login</span><span>Sign up</span></nav>
+    </div>
+  </header>
+<main class="wrap">
+    <h2>Categories</h2>
+    <div class="category-filter">
+      <label for="category-select">Choose a category</label>
+      <select id="category-select" aria-label="Choose a category">
+        <option selected>All categories</option>
+        <option>AI</option>
+        <option>Space</option>
+        <option>Cybersecurity</option>
+        <option>Gadgets</option>
+      </select>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="photo" aria-label="Image placeholder"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="1"/><circle cx="8" cy="8" r="1.5"/><path d="m2 18 6-6 4 4 4-6 6 8"/></svg></div>
+        <div class="card-body"><h3>Choosing a new gadget</h3><p class="category">Gadgets</p><p class="summary">Think about what you need before buying a new device.</p><span class="button">Read more</span></div>
+      </article>
+      <article class="card">
+        <div class="photo" aria-label="Image placeholder"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="1"/><circle cx="8" cy="8" r="1.5"/><path d="m2 18 6-6 4 4 4-6 6 8"/></svg></div>
+        <div class="card-body"><h3>Staying safe online</h3><p class="category">Cybersecurity</p><p class="summary">A few everyday habits can help protect your accounts.</p><span class="button">Read more</span></div>
+      </article>
+      <article class="card">
+        <div class="photo" aria-label="Image placeholder"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="1"/><circle cx="8" cy="8" r="1.5"/><path d="m2 18 6-6 4 4 4-6 6 8"/></svg></div>
+        <div class="card-body"><h3>How satellites help us</h3><p class="category">Space</p><p class="summary">Satellites give us a different view of our planet.</p><span class="button">Read more</span></div>
+      </article>
+      <article class="card">
+        <div class="photo" aria-label="Image placeholder"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="1"/><circle cx="8" cy="8" r="1.5"/><path d="m2 18 6-6 4 4 4-6 6 8"/></svg></div>
+        <div class="card-body"><h3>Learning about artificial intelligence</h3><p class="category">AI</p><p class="summary">A simple look at how AI tools can help with everyday tasks.</p><span class="button">Read more</span></div>
+      </article>
+    </div>
+  </main>
+<footer><div class="wrap">Chanaya Times</div></footer>
+</section>
+<div class="board-label">03 / SEARCH PAGE</div>
+<section class="screen" aria-label="Search Page">
+<header><div class="wrap">
+    <h1 class="brand">Chanaya Times</h1>
+    <p class="tagline">Technology news, made simple.</p>
+    <nav aria-label="Main navigation"><span>Home</span><span>Categories</span><span class="active">Search</span><span>Login</span><span>Sign up</span></nav>
+  </div></header>
+<main class="wrap">
+    <h2>Search Results</h2>
+    <div class="form-width">
+      <label class="form-label" for="search-input">Search news</label>
+      <div class="input-row"><input id="search-input" class="input" type="search" placeholder="Enter a keyword" /><span class="action">Search</span></div>
+    </div>
+    <p class="result-text">Enter a keyword to search the news.</p>
+  </main>
+<footer><div class="wrap">Chanaya Times</div></footer>
+</section>
+<div class="board-label">04 / LOGIN PAGE</div>
+<section class="screen" aria-label="Login Page">
+<header><div class="wrap">
+    <h1 class="brand">Chanaya Times</h1>
+    <p class="tagline">Technology news, made simple.</p>
+    <nav aria-label="Main navigation"><span>Home</span><span>Categories</span><span>Search</span><span class="active">Login</span><span>Sign up</span></nav>
+  </div></header>
+<main class="wrap">
+    <h2>Login</h2>
+    <p class="intro">Sign in to your account. Readers can browse news; admins can also add and edit articles.</p>
+    <div class="form-width">
+      <div class="field"><label class="form-label" for="login-name">Username</label><input id="login-name" class="input" /></div>
+      <div class="field"><label class="form-label" for="login-password">Password</label><input id="login-password" class="input" type="password" /></div>
+      <span class="action">Login</span>
+    </div>
+  </main>
+<footer><div class="wrap">Chanaya Times</div></footer>
+</section>
+<div class="board-label">05 / SIGN UP PAGE</div>
+<section class="screen" aria-label="Sign Up Page">
+<header><div class="wrap">
+    <h1 class="brand">Chanaya Times</h1>
+    <p class="tagline">Technology news, made simple.</p>
+    <nav aria-label="Main navigation"><span>Home</span><span>Categories</span><span>Search</span><span>Login</span><span class="active">Sign up</span></nav>
+  </div></header>
+<main class="wrap">
+    <h2>Sign up</h2>
+    <p class="intro">Create a reader account to browse the news.</p>
+    <div class="form-width">
+      <div class="field"><label class="form-label" for="signup-name">Username</label><input id="signup-name" class="input" /><p class="help">Use letters, numbers, dots, underscores or hyphens.</p></div>
+      <div class="field"><label class="form-label" for="signup-password">Password</label><input id="signup-password" class="input" type="password" /><p class="help">Use at least 8 characters.</p></div>
+      <div class="field"><label class="form-label" for="signup-confirm">Confirm password</label><input id="signup-confirm" class="input" type="password" /></div>
+      <span class="action">Sign up</span><span class="secondary-link">Already have an account? Login</span>
+    </div>
+  </main>
+<footer><div class="wrap">Chanaya Times</div></footer>
+</section>
+<div class="board-label">06 / ADMIN PAGE</div>
+<section class="screen" aria-label="Admin Page">
+<header><div class="wrap">
+    <h1 class="brand">Chanaya Times</h1>
+    <p class="tagline">Technology news, made simple.</p>
+    <nav aria-label="Main navigation"><span>Home</span><span>Categories</span><span>Search</span><span class="active">Admin</span><span class="button">Logout</span></nav>
+  </div></header>
+<main class="wrap">
+    <h2>Admin Article List</h2>
+    <p class="admin-description">Add a new article or edit an existing one.</p>
+    <span class="action">Add article</span>
+    <table class="admin-table">
+      <thead><tr><th>Title</th><th>Category</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>Choosing a new gadget</td><td>Gadgets</td><td><div class="admin-actions"><span class="button">Edit</span><span class="button">Delete</span></div></td></tr>
+        <tr><td>Staying safe online</td><td>Cybersecurity</td><td><div class="admin-actions"><span class="button">Edit</span><span class="button">Delete</span></div></td></tr>
+        <tr><td>How satellites help us</td><td>Space</td><td><div class="admin-actions"><span class="button">Edit</span><span class="button">Delete</span></div></td></tr>
+        <tr><td>Learning about artificial intelligence</td><td>AI</td><td><div class="admin-actions"><span class="button">Edit</span><span class="button">Delete</span></div></td></tr>
+      </tbody>
+    </table>
+  </main>
+<footer><div class="wrap">Chanaya Times</div></footer>
+</section>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chanaya Times — Search Page Wireframe</title>
+<style>
+    /* Separate static wireframe: this file does not change the working website. */
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #292929; font: 16px/1.45 Arial, sans-serif; }
+    .wrap { width: min(1296px, calc(100% - 48px)); margin: auto; }
+    header { height: 132px; border-bottom: 1px solid #c8c8c8; background: #f7f7f7; }
+    header .wrap { padding-top: 14px; }
+    .brand { margin: 0; font-size: 28px; font-weight: 400; line-height: 1.25; }
+    .tagline { color: #727272; margin: 3px 0 18px; }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav span { color: #404040; text-decoration: underline; }
+    nav .active { font-weight: bold; }
+    main { padding-top: 22px; padding-bottom: 24px; }
+    .category-filter { max-width: 650px; margin: 0 0 16px; }
+    .category-filter label { display: block; margin: 0 0 6px; }
+    .category-filter select { display: block; width: 100%; height: 38px; padding: 6px 12px; border: 1px solid #c9c9c9; border-radius: 5px; background: #fff; color: #292929; font: inherit; }
+    h2 { margin: 0 0 16px; font-size: 24px; font-weight: 400; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card { border: 1px solid #c9c9c9; border-radius: 5px; overflow: hidden; min-height: 340px; background: white; }
+    .photo { height: 150px; background: #ededed; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #e3e3e3; }
+    .photo svg { width: 36px; height: 36px; stroke: #929292; fill: none; stroke-width: 1.6; }
+    .card-body { padding: 16px; }
+    h3 { font-size: 20px; font-weight: 400; margin: 0 0 5px; }
+    .category { font-size: 14px; color: #777; margin: 0 0 10px; }
+    .summary { color: #777; margin: 0 0 15px; min-height: 48px; }
+    .button { display: inline-block; border: 1px solid #999; border-radius: 4px; padding: 5px 9px; color: #444; font-size: 14px; }
+    footer { border-top: 1px solid #d8d8d8; padding: 16px 0; color: #777; font-size: 14px; }
+    @media (max-width: 800px) { .grid { grid-template-columns: repeat(2, 1fr); } header { height: auto; min-height: 132px; padding-bottom: 16px; } }
+    @media (max-width: 550px) { .grid { grid-template-columns: 1fr; } .wrap { width: calc(100% - 32px); } }
+    /* Forms and table keep the same simple proportions as the working site. */
+    .form-width { max-width: 650px; }
+    .form-label { display: block; margin: 0 0 7px; }
+    .input { width: 100%; height: 38px; padding: 7px 12px; border: 1px solid #cbd0d4; border-radius: 5px; background: #fff; color: #444; font: inherit; }
+    .input-row { display: flex; }
+    .input-row .input { border-radius: 5px 0 0 5px; }
+    .input-row .action { border-radius: 0 5px 5px 0; border-left: 0; }
+    .action { display: inline-block; padding: 7px 12px; border: 1px solid #999; border-radius: 5px; background: #e7e7e7; color: #333; font: inherit; white-space: nowrap; }
+    .help { color: #666; font-size: 14px; margin: 5px 0 18px; }
+    .field { margin: 0 0 18px; }
+    .intro { margin: 0 0 18px; }
+    .result-text { margin: 16px 0 0; }
+    .secondary-link { display: inline-block; margin-left: 12px; text-decoration: underline; }
+    .admin-description { color: #666; font-size: 14px; margin: 0 0 16px; }
+    .admin-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    .admin-table th, .admin-table td { border: 1px solid #cbd0d4; text-align: left; padding: 10px 8px; }
+    .admin-table th { font-weight: bold; }
+    .admin-table th:nth-child(1) { width: 60%; }
+    .admin-table th:nth-child(2) { width: 25%; }
+    @media (max-width: 550px) { .admin-table th, .admin-table td { padding: 8px 5px; font-size: 13px; } }
+  </style>
+</head>
+<body>
+  <!-- Static visual mockup; working forms and buttons are on the main site. -->
+  <header><div class="wrap">
+    <h1 class="brand">Chanaya Times</h1>
+    <p class="tagline">Technology news, made simple.</p>
+    <nav aria-label="Main navigation"><span>Home</span><span>Categories</span><span class="active">Search</span><span>Login</span><span>Sign up</span></nav>
+  </div></header>
+  <main class="wrap">
+    <h2>Search Results</h2>
+    <div class="form-width">
+      <label class="form-label" for="search-input">Search news</label>
+      <div class="input-row"><input id="search-input" class="input" type="search" placeholder="Enter a keyword" /><span class="action">Search</span></div>
+    </div>
+    <p class="result-text">Enter a keyword to search the news.</p>
+  </main>
+  <footer><div class="wrap">Chanaya Times</div></footer>
+</body>
+</html>

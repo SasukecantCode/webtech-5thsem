@@ -1,0 +1,46 @@
+/* Bootstrap handles the layout, cards, and buttons. */
+/* Font for the whole page. Change Arial to another font if you prefer.
+   sans-serif is the fallback if Arial is not available. */
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* Blank picture box on each card. Change height for taller/shorter boxes.
+   Flexbox centres the icon horizontally and vertically.
+   background-color colours the box; color colours the SVG icon inside it. */
+.image-placeholder {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f1f1f1;
+  color: #888;
+}
+
+/* Picture icon size. Change both values together to keep it square. */
+.image-placeholder svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Full article paragraphs: limit line width and add comfortable line spacing.
+   max-width is a maximum, so the text still fits smaller screens. */
+.article-text {
+  max-width: 750px;
+  line-height: 1.7;
+}
+
+/* Keep search, login, and editor forms readable without stretching across desktop screens. */
+.form-width {
+  max-width: 650px;
+}
+
+/* Mark the current navigation page while keeping normal Bootstrap link styling. */
+nav a[aria-current="page"] {
+  font-weight: bold;
+}

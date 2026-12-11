@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chanaya Times — Category Page Wireframe</title>
+  <style>
+    /* Separate static wireframe: this file does not change the working website. */
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #292929; font: 16px/1.45 Arial, sans-serif; }
+    .wrap { width: min(1296px, calc(100% - 48px)); margin: auto; }
+    header { height: 132px; border-bottom: 1px solid #c8c8c8; background: #f7f7f7; }
+    header .wrap { padding-top: 14px; }
+    .brand { margin: 0; font-size: 28px; font-weight: 400; line-height: 1.25; }
+    .tagline { color: #727272; margin: 3px 0 18px; }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav span { color: #404040; text-decoration: underline; }
+    nav .active { font-weight: bold; }
+    main { padding-top: 22px; padding-bottom: 24px; }
+    .category-filter { max-width: 650px; margin: 0 0 16px; }
+    .category-filter label { display: block; margin: 0 0 6px; }
+    .category-filter select { display: block; width: 100%; height: 38px; padding: 6px 12px; border: 1px solid #c9c9c9; border-radius: 5px; background: #fff; color: #292929; font: inherit; }
+    h2 { margin: 0 0 16px; font-size: 24px; font-weight: 400; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card { border: 1px solid #c9c9c9; border-radius: 5px; overflow: hidden; min-height: 340px; background: white; }
+    .photo { height: 150px; background: #ededed; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #e3e3e3; }
+    .photo svg { width: 36px; height: 36px; stroke: #929292; fill: none; stroke-width: 1.6; }
+    .card-body { padding: 16px; }
+    h3 { font-size: 20px; font-weight: 400; margin: 0 0 5px; }
+    .category { font-size: 14px; color: #777; margin: 0 0 10px; }
+    .summary { color: #777; margin: 0 0 15px; min-height: 48px; }
+    .button { display: inline-block; border: 1px solid #999; border-radius: 4px; padding: 5px 9px; color: #444; font-size: 14px; }
+    footer { border-top: 1px solid #d8d8d8; padding: 16px 0; color: #777; font-size: 14px; }
+    @media (max-width: 800px) { .grid { grid-template-columns: repeat(2, 1fr); } header { height: auto; min-height: 132px; padding-bottom: 16px; } }
+    @media (max-width: 550px) { .grid { grid-template-columns: 1fr; } .wrap { width: calc(100% - 32px); } }
+  </style>
+</head>
+<body>
+  <!-- Category-page wireframe based on the supplied screenshot. -->
+  <header>
+    <div class="wrap">
+      <h1 class="brand">Chanaya Times</h1>
+      <p class="tagline">Technology news, made simple.</p>
+      <nav aria-label="Main navigation"><span>Home</span><span class="active">Categories</span><span>Search</span><span>Login</span><span>Sign up</span></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <h2>Categories</h2>
+    <div class="category-filter">
+      <label for="category-select">Choose a category</label>
+      <select id="category-select" aria-label="Choose a category">
+        <option selected>All categories</option>
+        <option>AI</option>
+        <option>Space</option>
+        <option>Cybersecurity</option>
+        <option>Gadgets</option>
+      </select>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="photo" aria-label="Image placeholder"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="1"/><circle cx="8" cy="8" r="1.5"/><path d="m2 18 6-6 4 4 4-6 6 8"/></svg></div>
+        <div class="card-body"><h3>Choosing a new gadget</h3><p class="category">Gadgets</p><p class="summary">Think about what you need before buying a new device.</p><span class="button">Read more</span></div>
+      </article>
+      <article class="card">
+        <div class="photo" aria-label="Image placeholder"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="1"/><circle cx="8" cy="8" r="1.5"/><path d="m2 18 6-6 4 4 4-6 6 8"/></svg></div>
+        <div class="card-body"><h3>Staying safe online</h3><p class="category">Cybersecurity</p><p class="summary">A few everyday habits can help protect your accounts.</p><span class="button">Read more</span></div>
+      </article>
+      <article class="card">
+        <div class="photo" aria-label="Image placeholder"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="1"/><circle cx="8" cy="8" r="1.5"/><path d="m2 18 6-6 4 4 4-6 6 8"/></svg></div>
+        <div class="card-body"><h3>How satellites help us</h3><p class="category">Space</p><p class="summary">Satellites give us a different view of our planet.</p><span class="button">Read more</span></div>
+      </article>
+      <article class="card">
+        <div class="photo" aria-label="Image placeholder"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="1"/><circle cx="8" cy="8" r="1.5"/><path d="m2 18 6-6 4 4 4-6 6 8"/></svg></div>
+        <div class="card-body"><h3>Learning about artificial intelligence</h3><p class="category">AI</p><p class="summary">A simple look at how AI tools can help with everyday tasks.</p><span class="button">Read more</span></div>
+      </article>
+    </div>
+  </main>
+  <footer><div class="wrap">Chanaya Times</div></footer>
+</body>
+</html>

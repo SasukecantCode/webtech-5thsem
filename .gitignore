@@ -1,0 +1,4 @@
+# Local secrets
+newsapp/server/config.local.php
+final-project/.env
+final-project/vendor/

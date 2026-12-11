@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "category": "AI",
+    "title": "Learning about artificial intelligence",
+    "excerpt": "A simple look at how AI tools can help with everyday tasks.",
+    "author": "Chanaya Times",
+    "content": "Artificial intelligence tools can help people organise information, brainstorm ideas, and practise new skills.\nIt is still important to check the answers they give. Learning how to use these tools carefully is part of understanding the technology."
+  },
+  {
+    "id": 2,
+    "category": "Space",
+    "title": "How satellites help us",
+    "excerpt": "Satellites give us a different view of our planet.",
+    "author": "Chanaya Times",
+    "content": "Satellites orbit Earth and collect information. They help with communication, navigation, and observing the weather.\nScientists also use satellite images to study forests, oceans, and changes on the surface of our planet."
+  },
+  {
+    "id": 3,
+    "category": "Cybersecurity",
+    "title": "Staying safe online",
+    "excerpt": "A few everyday habits can help protect your accounts.",
+    "author": "Chanaya Times",
+    "content": "Use a different password for each account and keep your software updated. A password manager can help you keep track of passwords.\nTake a moment to check unfamiliar links and messages before opening them. Avoid sharing private account information with strangers."
+  },
+  {
+    "id": 4,
+    "category": "Gadgets",
+    "title": "Choosing a new gadget",
+    "excerpt": "Think about what you need before buying a new device.",
+    "author": "Chanaya Times",
+    "content": "Start by listing the tasks you want a device to handle. This can make it easier to compare features without being distracted by extras.\nBattery life, repair options, and software support are useful things to consider alongside the price."
+  }
+]
