@@ -52,7 +52,7 @@ Form submit (add/edit/delete/signup/login)
 | `database/schema.sql` | Creates `articles` (news fields and timestamps) and `users` (username and password hash). |
 | `database/seed.json` | Holds the four sample articles inserted only when setup sees an empty article table. |
 | `setup.php` | Terminal-only installer. Prompts for setup credentials, creates database/tables/sample rows and a limited database user, then writes `config.local.php`. On an existing setup it checks the connection and Delete permission without replacing records. |
-| `Makefile` | `make up` starts the services through `~/Repos/Makefile`; `make setup` runs the installer; `make install` copies this project to Apache; `make check` checks PHP syntax. |
+| `Makefile` (repo root) | `make setup` runs the installer; `make install` copies this project to Apache; `make check` checks PHP syntax. |
 
 ## Examples: change a category
 

@@ -6,17 +6,16 @@ See [WORKFLOW.md](WORKFLOW.md) for a block-by-block guide to the files and what 
 
 ## Start the site
 
-From `/home/claude/webtech_bs`, run:
+Start Apache and MariaDB, then from the repo root run:
 
 ```sh
-make up
 make setup
 make install
 ```
 
-`make up` calls the existing `~/Repos/Makefile` to start Apache and MariaDB. `make setup` asks for a MariaDB setup account, creates the `chanaya_times` database and tables, inserts example articles if the table is empty, and creates a limited database account for the site. `make install` copies the project to `/srv/http/webtech_bs/News_project`, the folder Apache serves.
+`make setup` asks for a MariaDB setup account, creates the `chanaya_times` database and tables, inserts example articles if the table is empty, and creates a limited database account for the site. `make install` copies the project to `/srv/http/webtech_bs/News_project`, the folder Apache serves.
 
-Open **http://localhost/webtech_bs/News_project/**. Use **http://localhost/phpmyadmin/** to inspect the `chanaya_times` database and its `articles` and `users` tables. The unrelated root `connect.php` practice file is not used by this project.
+Open **http://localhost/webtech_bs/News_project/**. Use **http://localhost/phpmyadmin/** to inspect the `chanaya_times` database and its `articles` and `users` tables.
 
 Login and Sign up are optional reader-account pages. Article management currently has no login or admin check, as requested for this local version. Add server-side access checks before publishing the site publicly.
 
